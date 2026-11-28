@@ -39,6 +39,7 @@
         <a class="tab" href="macos.html">macOS</a>
         <a class="tab" href="linux.html">Linux</a>
         <a class="tab active" href="api.html" aria-current="page">API Manual</a>
+        
         <a class="tab tab-shop" href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener" title="Official store · Support and accessories">Official store</a>
         <a class="tab tab-lang" href="../api.html" hreflang="zh-CN" lang="zh" title="切换到中文" data-lang="zh">中文</a>
         <button class="icon-btn" id="printBtn" type="button" aria-label="Print or save as PDF" title="Print / Save as PDF">🖨️</button>
@@ -59,7 +60,7 @@
       </details>
       <article class="guide-content">
 <h1 id="agentcore-device-api1-manual">AgentCore Device API1 Manual</h1>
-<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">Step 1 · Get the example</span><h2>Download the Python example</h2><p>The zip holds this manual in Markdown plus <code>agentcore_api.py</code> (framing, receive/send, session renewal, scene upload, event dispatch). Drop it straight into your project — it needs Python 3 and <code>pyserial</code>. You can also hand both files to your AI as context.</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-API-Python.zip" download>Download the Python example <span>↓</span></a><p class="download-version">Firmware v0.5.8-jl-breath-bright</p></div></div></section>
+<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">Step 1 · Get the example</span><h2>Download the Python example</h2><p>The zip holds this manual in Markdown plus <code>agentcore_api.py</code> (framing, receive/send, session renewal, scene upload, event dispatch). Drop it straight into your project — it needs Python 3 and <code>pyserial</code>. You can also hand both files to your AI as context.</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-API-Python.zip" download>Download the Python example <span>↓</span></a><p class="download-version">Firmware v0.5.14-jl-charge300</p></div></div></section>
 <div class="callout callout-important" data-reveal><p>This API applies to <strong>devices shipped on or after 1 October 2026</strong>. Devices shipped earlier have older factory firmware and do not support the API described in this manual; if you need it, contact after-sales support to find out whether the firmware can be upgraded.</p><p>The sleep settings in section 15 require <strong>firmware v0.5.3 or later</strong>; on earlier firmware those two commands are treated as unknown commands.</p></div>
 <p>Compatible firmware: <code>v0.5.3-jl-sleep</code>, AC696N / BR25. This API is the text protocol in the firmware, usable over the USB CDC serial port or Bluetooth Classic SPP/RFCOMM; for the Python client example, see the download entry at the top of this page. v0.5.1 added button queries, subscription and short-press takeover within a session (section 14); v0.5.3 added the settings and reporting for standby sleep and auto power-off (section 15).</p>
 <p>You can control the red, yellow and green lights independently, and use blinking, breathing, fading, custom step sequences and buzzer tones; no firmware change is needed for each new use case.</p>
@@ -226,7 +227,7 @@ with AgentCoreAPI(&quot;COM49&quot;) as api:
 <h2 id="14-button-queries-subscription-and-short-press-takeover-added-in-v0-5-1"><a class="anchor" href="#14-button-queries-subscription-and-short-press-takeover-added-in-v0-5-1" aria-label="Link to this section">#</a>14. Button queries, subscription and short-press takeover (added in v0.5.1)</h2>
 <p>The device has only one physical button (currently <code>PB6</code> in the board configuration, active low). The API’s button control only affects short presses after power-on; it cannot disable long-press power-off, and the API cannot power the device on. The existing 50 ms scan and roughly 3-second long-press power on/off logic are unchanged.</p>
 <h3 id="14-1-default-mode-and-takeover-mode"><a class="anchor" href="#14-1-default-mode-and-takeover-mode" aria-label="Link to this section">#</a>14.1 Default mode and takeover mode</h3>
-<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>Mode</th><th>Short press after power-on</th><th>Long press of about 3 seconds</th></tr><tr><td><code>DEFAULT</code> (default)</td><td>Switches between Bluetooth and USB serial mode</td><td>Keeps the original power on/off behaviour</td></tr><tr><td><code>APPLICATION</code> (API takeover)</td><td>Does not switch transport mode; after subscription it reports <code>CLICK</code>, and your program decides what it is used for</td><td>Keeps the original power-off behaviour; the API cannot disable it</td></tr></tbody></table></div>
+<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>Mode</th><th>Short press after power-on</th><th>Long press of 3–6 seconds</th></tr><tr><td><code>DEFAULT</code> (default)</td><td>Switches between Bluetooth and USB serial mode</td><td>Keeps the original power on/off behaviour</td></tr><tr><td><code>APPLICATION</code> (API takeover)</td><td>Does not switch transport mode; after subscription it reports <code>CLICK</code>, and your program decides what it is used for</td><td>Keeps the original power-off behaviour; the API cannot disable it</td></tr></tbody></table></div>
 <ul>
 <li>The device is in <code>DEFAULT</code> with no subscription each time it starts and when a new API session is established. <code>SESSION.OPEN</code> on its own does not take over the button.</li>
 <li>Opening an existing session again with the same <code>TOKEN</code> only renews the lease; it does not reset the selected button mode or subscription. Only a session established again after release returns to the default.</li>
@@ -282,7 +283,7 @@ with AgentCoreAPI(&quot;COM49&quot;) as api:
 <p><code>wait_button()</code> and <code>wait_scene()</code> consume the same event queue, so do not run them at the same time or let several threads fight over events. When you need to handle scenes, button events and so on together, read <code>api.events</code> in one place and dispatch by <code>EVENT</code> in a single application thread. The <code>on_event</code> callback runs on the serial reader thread and must not call reply-waiting methods such as <code>api.request()</code>/<code>led()</code>/<code>tone()</code> directly, or it blocks the reader; hand events to your application thread through your own thread-safe queue instead.</p>
 <h3 id="14-4-on-device-testing"><a class="anchor" href="#14-4-on-device-testing" aria-label="Link to this section">#</a>14.4 On-device testing</h3>
 <ol>
-<li>With no API session running, a short press should switch between Bluetooth and serial as usual, and a long press of about 3 seconds should still power the device off.</li>
+<li>With no API session running, a short press should switch between Bluetooth and serial as usual, and a long press of 3–6 seconds should still power the device off.</li>
 <li>With only <code>OPEN</code> sent and no <code>BUTTON.MODE</code>, a short press still switches modes.</li>
 <li>Run <code>--button-demo</code>: a short press delivers a <code>CLICK</code> and the transport does not switch.</li>
 <li>In <code>APPLICATION</code>, press repeatedly and check that one release produces exactly one <code>CLICK</code>; a long press to power off produces no <code>CLICK</code>.</li>
@@ -315,6 +316,7 @@ BT_DISCONNECT_OFF_SEC:300</code></pre></div>
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>AgentCore-Light · User Manual</span>
+      
       <span class="footer-shop">Official store: <a href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener">AgentCore-Light on Taobao ↗</a></span>
     </div>
   </footer>

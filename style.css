@@ -260,6 +260,21 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   border-color: var(--ink-strong);
 }
 :root[data-theme="dark"] .tab.active { color: var(--bg); }
+/* 跟随系统深色（没有手动点过主题开关）时，data-theme 不会出现，
+   上面那条选择器匹配不到；不补这一条的话，当前标签会白底白字。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tab.active { color: var(--bg); }
+}
+
+/* 「交流群」：对话气泡图标 + 中文。和「官方店铺」一样，不让客户猜图标含义；
+   三个字也比「技术交流群」窄，手机上一行放得下。 */
+.tab-qq {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-qq .tab-icon { flex: 0 0 auto; color: var(--accent-ink); }
+.tab-qq:hover { color: var(--accent-ink); border-color: var(--accent); }
 
 /* 「官方店铺」用中文写清楚，别用图标让客户猜 */
 .tab-shop {
@@ -941,7 +956,8 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.footer-shop a { font-weight: 700; white-space: nowrap; }
+.footer-shop a,
+.footer-qq a { font-weight: 700; white-space: nowrap; }
 
 /* ---------- 7. 小动效 ---------- */
 @keyframes lamp-breathe {
@@ -1027,8 +1043,10 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
      手册页在手机上导航一直被挤成窄条。现在放这里，两种页面一起修好。 */
   .header-row { flex-wrap: wrap; gap: 10px; padding: 8px 0; }
   .brand small { display: none; }
-  .header-nav { width: 100%; margin-left: 0; order: 3; gap: 5px; }
-  .tab { padding: 6px 12px; font-size: 13px; }
+  .header-nav { width: 100%; margin-left: 0; order: 3; gap: 4px; }
+  /* 首页顶栏有「API调用手册 / 交流群 / 官方店铺 / EN / 月亮」五个控件，
+     手机上一行放得下，别让月亮单独掉到第二行。 */
+  .tab { padding: 6px 10px; font-size: 13px; }
   .tab-lang { padding: 6px 10px; }
   .icon-btn { width: 32px; height: 32px; font-size: 14px; }
   .guide-content { max-width: none; }

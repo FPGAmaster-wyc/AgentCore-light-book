@@ -7,7 +7,8 @@
    4) 代码块一键复制
    5) 返回顶部
    6) 滚动进入视口的轻微上浮
-   7) 语言切换的记忆
+   7) QQ 群号一键复制
+   8) 语言切换的记忆
    --------------------------------------------------------------------------- */
 (() => {
   'use strict';
@@ -157,6 +158,41 @@
   };
 
   /* ---------- 4. 代码块复制 ---------- */
+  /* 剪贴板写入：优先用异步 API；非安全上下文（例如直接双击打开的 file://
+     页面）退回 execCommand。返回是否成功。 */
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
+    }
+  };
+
+  /* 点完先把按钮文字换成「已复制」，1.6 秒后恢复 */
+  const flashCopied = (btn, original, ok) => {
+    btn.textContent = ok ? T.copied : T.copyFail;
+    btn.classList.toggle('done', ok);
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 1600);
+  };
+
   const initCopyButtons = () => {
     $$('.code-block').forEach((block) => {
       const btn = $('.copy-btn', block);
@@ -164,33 +200,7 @@
       if (!btn || !code) return;
       const original = btn.textContent;
       btn.addEventListener('click', async () => {
-        const text = code.textContent;
-        let ok = false;
-        try {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        } catch {
-          // 非安全上下文（例如直接双击打开的 file:// 页面）走兜底方案
-          const area = document.createElement('textarea');
-          area.value = text;
-          area.setAttribute('readonly', '');
-          area.style.position = 'fixed';
-          area.style.opacity = '0';
-          document.body.appendChild(area);
-          area.select();
-          try {
-            ok = document.execCommand('copy');
-          } catch {
-            ok = false;
-          }
-          document.body.removeChild(area);
-        }
-        btn.textContent = ok ? T.copied : T.copyFail;
-        btn.classList.toggle('done', ok);
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.remove('done');
-        }, 1600);
+        flashCopied(btn, original, await copyText(code.textContent));
       });
     });
   };
@@ -233,7 +243,19 @@
     });
   };
 
-  /* ---------- 7. 语言切换的记忆 ---------- */
+  /* ---------- 7. QQ 群号复制 ---------- */
+  /* 群号写在按钮的 data-copy 上，和页面上显示的文字保持一致。
+     现场没有 QQ 的客户也能先把群号复制走。 */
+  const initQqCopy = () => {
+    $$('.qq-copy[data-copy]').forEach((btn) => {
+      const original = btn.textContent;
+      btn.addEventListener('click', async () => {
+        flashCopied(btn, original, await copyText(btn.dataset.copy));
+      });
+    });
+  };
+
+  /* ---------- 8. 语言切换的记忆 ---------- */
   /* 顶栏那个「EN / 中文」胶囊是普通链接，没有脚本也能用，只是不记忆。
      点它的时候顺手把选择记下来，首页的自动识别下次就不会再把客户弹回另一边。
      不 preventDefault：让浏览器照常导航，中键 / ⌘ / Ctrl / 在新标签页打开
@@ -258,6 +280,7 @@
     initCopyButtons();
     initToTop();
     initReveal();
+    initQqCopy();
     initLangSwitch();
   };
 

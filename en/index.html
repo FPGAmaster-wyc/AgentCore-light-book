@@ -1,13 +1,14 @@
 <!doctype html>
-<!-- 这是首页 index.html 的英文副本。**首页是手写的、不由脚本生成，所以改中文版
-     首页时这一份必须跟着改**（发新版时尤其：两份各有三处版本号，见下面
+<!-- 这是 light/index.html 的英文副本。**产品快速上手是手写的、不由脚本生成，
+     所以改中文版时这一份必须跟着改**（发新版时尤其：两份各有三处版本号，见下面
      download-version）。build_html.mjs 末尾有一段体检会在两份版本号不一致时告警。
 
-     语言跳转的规则写在 <head> 的内联脚本里，两份首页一致，唯一的差别是
+     语言跳转的规则写在 <head> 的内联脚本里，四个首页一致，唯一的差别是
      pageLang 和目标网址。 -->
 <!-- data-lang 是构建时写死的「这一页是什么语言」，绝不从网址推导；
-     data-autolang 只出现在两个首页上 —— 四本手册页没有这个属性，
-     所以中文客户把 /en/windows.html 分享给别人时，对方不会被弹走。 -->
+     data-autolang 只出现在四个首页上（产品中心 ×2 + 产品快速上手 ×2）——
+     所有手册页都没有这个属性，所以中文客户把 /light/en/windows.html
+     分享给别人时，对方不会被弹走。 -->
 <html lang="en" data-lang="en" data-autolang>
 <head>
   <meta charset="utf-8">
@@ -212,7 +213,7 @@
   <main class="wrap home" id="content">
 
     <section class="hero">
-      <p class="hero-label">Out-of-the-box setup</p>
+      <p class="hero-label">AI Status Traffic Light · Out-of-the-box setup</p>
       <h1>Up and running in 3 minutes</h1>
       <p class="hero-sub">Work through the four steps below and the device will start lighting up with your AI tools. If you get stuck, see “Stuck?” at the end.</p>
     </section>
@@ -246,7 +247,7 @@
       <div class="detect-main">
         <p class="detect-kicker" id="detectKicker">Confirm your computer system</p>
         <h2 class="detect-title">Download and install the app</h2>
-        <p class="detect-note os-only" data-for="windows">Unzip and double-click <code>AgentCore-Light.exe</code> to run it. No drivers to install, no internet needed.</p>
+        <p class="detect-note os-only" data-for="windows">Unzip and double-click <code>AgentCore-Light.exe</code> inside the folder. After the first successful run the app creates a Desktop shortcut, so you can delete the extracted folder afterwards. No drivers to install, no internet needed.</p>
         <p class="detect-note os-only" data-for="macos">Unzip and drag <code>AgentCore-Light.app</code> into your Applications folder.</p>
         <p class="detect-note os-only" data-for="linux">Unzip, then give it execute permission in a terminal and run it. No Python required.</p>
 
@@ -260,15 +261,15 @@
       <div class="detect-actions">
         <div class="download-item os-only" data-for="windows">
           <a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light.zip" download>Download for Windows <span>↓</span></a>
-          <p class="download-version">Current version v2.1.2 · Windows 10 / 11</p>
+          <p class="download-version">Current version v2.4.9 · Windows 10 / 11</p>
         </div>
         <div class="download-item os-only" data-for="macos">
           <a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light-mac.zip" download>Download for macOS <span>↓</span></a>
-          <p class="download-version">Current version v2.1.2 · Intel and Apple silicon</p>
+          <p class="download-version">Current version v2.4.9 · Intel and Apple silicon</p>
         </div>
         <div class="download-item os-only" data-for="linux">
           <a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light-linux.tar.gz" download>Download for Linux <span>↓</span></a>
-          <p class="download-version">Current version v2.1.2 · x86_64</p>
+          <p class="download-version">Current version v2.4.2 · x86_64</p>
         </div>
       </div>
     </section>
@@ -282,8 +283,8 @@
         <div class="step-num" aria-hidden="true">1</div>
         <div class="step-body">
           <h3>Press and hold to power on <span class="step-tag">Same on every system</span></h3>
-          <p>Press and hold the button on the device for about <strong>3 seconds</strong>, then let go. The three lights flash briefly and then settle on <strong>red blinking</strong> — the device is on and waiting to connect.</p>
-          <p>Plugging in the USB cable does not power it on; you still press and hold. Press and hold for 3 seconds to power off as well.</p>
+          <p>Press and hold the button on the device for <strong>3–6 seconds</strong>, then let go. The three lights flash briefly and then settle on <strong>red blinking</strong> — the device is on and waiting to connect.</p>
+          <p>Plugging in the USB cable does not power it on; you still press and hold. Press and hold for 3–6 seconds to power off as well.</p>
         </div>
       </li>
 
@@ -294,8 +295,9 @@
 
           <div class="os-only" data-for="windows">
             <ol>
-              <li>Download <code>AgentCore-Light.zip</code> above and unzip it to get <code>AgentCore-Light.exe</code>.</li>
-              <li>Double-click <code>AgentCore-Light.exe</code> to run it. The app opens a browser page — that is the console.</li>
+              <li>Download <code>AgentCore-Light.zip</code> above and unzip it to get the <code>AgentCore-Light</code> folder (contains <code>AgentCore-Light.exe</code> and <code>_internal</code>).</li>
+              <li>Double-click <code>AgentCore-Light.exe</code> inside the folder to run it — do not move the exe out on its own. The app opens a browser page — that is the console.</li>
+              <li>After the first successful run, the app creates <strong>AgentCore-Light</strong> shortcuts on the Desktop and in the Start Menu. You can then quit the app and delete the extracted folder; launch it from the shortcut next time.</li>
             </ol>
             <div class="callout callout-important">
               <p><strong>Windows says “Windows protected your PC” — what now?</strong></p>
@@ -469,7 +471,7 @@
       </div>
       <div class="lamp-row">
         <span class="chip chip-off">All LEDs off</span>
-        <p class="lamp-mean">Powered off. Press and hold the button for 3 seconds to power on again.</p>
+        <p class="lamp-mean">Powered off. Press and hold the button for 3–6 seconds to power on again.</p>
       </div>
     </div>
 
@@ -517,7 +519,7 @@
       <article class="key-card" data-reveal>
         <div class="key-figure">
           <span class="key-cap key-hold" aria-hidden="true"></span>
-          <strong>Hold 3 seconds</strong>
+          <strong>Hold 3–6 seconds</strong>
         </div>
         <p><strong>Power on</strong> and <strong>power off</strong> are both a 3-second hold. Powered off, every status light goes out and it uses the least battery; plugging in USB will not power it on either — you still hold the button.</p>
       </article>
@@ -587,7 +589,7 @@
         <summary>The device powered itself off</summary>
         <div class="fix-body">
           <p><strong>Also normal.</strong> In Bluetooth mode, 5 minutes with no connection (computer shut down, Bluetooth off, or the app quit) makes the device power itself off to save battery — <strong>even while USB charging is plugged in</strong>.</p>
-          <p>Press and hold the button for 3 seconds to power on again. That time can be changed or turned off too; see the full manual.</p>
+          <p>Press and hold the button for 3–6 seconds to power on again. That time can be changed or turned off too; see the full manual.</p>
         </div>
       </details>
 

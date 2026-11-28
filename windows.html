@@ -39,6 +39,12 @@
         <a class="tab" href="macos.html">macOS</a>
         <a class="tab" href="linux.html">Linux</a>
         <a class="tab" href="api.html">API调用手册</a>
+        <a class="tab tab-qq" href="index.html#qq" title="技术交流 · 问题反馈"><svg class="tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4.6 5.2h14.8v9.6h-7.9l-4.6 3.7v-3.7H4.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="9" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="12.5" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="16" cy="10" r="1.05" fill="currentColor"/>
+          </svg>交流群</a>
         <a class="tab tab-shop" href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener" title="官方店铺 · 售后与配件">官方店铺</a>
         <a class="tab tab-lang" href="en/windows.html" hreflang="en" lang="en" title="Switch to English" data-lang="en">EN</a>
         <button class="icon-btn" id="printBtn" type="button" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">🖨️</button>
@@ -59,25 +65,26 @@
       </details>
       <article class="guide-content">
 <h1 id="agentcore-light-客户使用手册">AgentCore-Light 客户使用手册</h1>
-<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">第一步 · 下载软件</span><h2>下载 Windows 客户端</h2><p>适用于 Windows 10 / 11。下载后解压，再双击里面的 <code>AgentCore-Light.exe</code> 运行。</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light.zip" download>下载 Windows 版 <span>↓</span></a><p class="download-version">当前版本 v2.1.2</p></div></div></section>
+<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">第一步 · 下载软件</span><h2>下载 Windows 客户端</h2><p>适用于 Windows 10 / 11。下载后解压，保持 <code>AgentCore-Light</code> 文件夹完整，双击里面的 <code>AgentCore-Light.exe</code> 运行。</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light.zip" download>下载 Windows 版 <span>↓</span></a><p class="download-version">当前版本 v2.4.9</p></div></div></section>
 <aside class="download-note" data-reveal><p class="download-note-title">第一次运行被系统拦住了？</p><p class="download-note-intro">软件没有购买付费的代码签名证书，Windows 或杀毒软件提示“不安全”属于正常现象，<strong>不是病毒</strong>。</p><ul><li><strong>“Windows 已保护你的电脑”</strong> → 点“更多信息”，再点“仍要运行”</li><li><strong>浏览器提示“不常下载，可能不安全”</strong> → 在下载列表里选“保留”</li><li><strong>杀毒软件报警、或文件被隔离</strong> → 在杀毒软件里加入信任；已被隔离的到“Windows 安全中心 → 保护历史记录”恢复</li></ul><a class="download-note-more" href="#2-2-系统提示-不安全-怎么办">看详细说明 → 2.2 系统提示“不安全”怎么办</a></aside>
 <div class="meta" data-reveal><p>适用产品：AgentCore-Light 桌面状态指示灯</p><p>适用软件：AgentCore-Light Windows 客户端</p></div>
 <div class="callout callout-important" data-reveal><p><strong>磁铁片粘贴与售后提醒</strong></p><p>包装内附有磁铁片，方便将设备固定在合适的位置。请在收到商品后，先完成开机、连接、灯光、蜂鸣器等全部功能测试，再决定粘贴位置。<strong>磁铁片撕开背胶并粘贴后，不支持无理由退货。</strong>如发现商品异常，请勿粘贴，先联系售后处理。</p></div>
 <div class="callout callout-note" data-reveal><p><strong>包装内附有一片酒精棉片</strong></p><p>设备在出厂组装和测试时会接触工作台，外壳上可能留下少量灰尘或指纹，属于正常现象——用包装内附带的酒精棉片擦拭一遍即可擦净。<strong>每台设备出厂前都做过完整功能测试</strong>，灯效、蜂鸣器、按键均确认正常，功能没有问题，请放心使用。</p></div>
 <p>AgentCore-Light 是一台通过三色灯和提示音展示电脑工作状态的桌面设备。它可使用蓝牙无线连接，也可通过 USB 数据线连接电脑。电脑端软件可手动控制灯光和蜂鸣器，也可连接 AI 工具，让设备自动显示工作、完成、报错或等待确认等状态。</p>
 <h2 id="1-产品状态速查"><a class="anchor" href="#1-产品状态速查" aria-label="本节链接">#</a>1. 产品状态速查</h2>
-<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>指示状态</th><th>含义</th><th>您需要做什么</th></tr><tr><td><span class="chip chip-all">三色灯短暂亮起</span></td><td>设备正在开机</td><td>等待进入连接状态</td></tr><tr><td><span class="chip chip-red chip-blink">红灯闪烁</span></td><td>蓝牙模式，等待电脑连接</td><td>在 Windows 和 AgentCore-Light 软件中连接蓝牙</td></tr><tr><td><span class="chip chip-yellow chip-blink">黄灯闪烁</span></td><td>USB 串口模式，等待电脑软件连接</td><td>插入 USB 数据线，并在软件中启动 USB 串口模式</td></tr><tr><td><span class="chip chip-green chip-breathe">绿灯呼吸</span></td><td>当前连接方式已建立，设备处于空闲待命状态</td><td>可以开始使用软件、灯光控制或 AI 工具</td></tr><tr><td><span class="chip chip-off">所有状态灯熄灭</span></td><td>设备已关机</td><td>长按按键 3 秒开机</td></tr></tbody></table></div>
+<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>指示状态</th><th>含义</th><th>您需要做什么</th></tr><tr><td><span class="chip chip-all">三色灯短暂亮起</span></td><td>设备正在开机</td><td>等待进入连接状态</td></tr><tr><td><span class="chip chip-red chip-blink">红灯闪烁</span></td><td>蓝牙模式，等待电脑连接</td><td>在 Windows 和 AgentCore-Light 软件中连接蓝牙</td></tr><tr><td><span class="chip chip-yellow chip-blink">黄灯闪烁</span></td><td>USB 串口模式，等待电脑软件连接</td><td>插入 USB 数据线，并在软件中启动 USB 串口模式</td></tr><tr><td><span class="chip chip-green chip-breathe">绿灯呼吸</span></td><td>当前连接方式已建立，设备处于空闲待命状态</td><td>可以开始使用软件、灯光控制或 AI 工具</td></tr><tr><td><span class="chip chip-off">所有状态灯熄灭</span></td><td>设备已关机</td><td>长按按键 3～6 秒开机</td></tr></tbody></table></div>
 <blockquote><p>「绿灯呼吸」指绿灯缓慢地一亮一暗，表示设备已连接、正在待命，不是闪烁也不是故障。</p></blockquote>
 <blockquote><p>红、黄、绿三色灯用于显示工作状态；充电/充满指示灯只会在 USB 已接入时亮起。使用电池供电时，充电指示灯与充满指示灯均会关闭，以节省电量。</p></blockquote>
 <h2 id="2-首次使用"><a class="anchor" href="#2-首次使用" aria-label="本节链接">#</a>2. 首次使用</h2>
 <h3 id="2-1-准备工作"><a class="anchor" href="#2-1-准备工作" aria-label="本节链接">#</a>2.1 准备工作</h3>
 <ol>
 <li>为设备充电，或确认设备电量充足。</li>
-<li>解压下载到的 <code>AgentCore-Light.zip</code>，得到主程序 <code>AgentCore-Light.exe</code>。</li>
+<li>解压下载到的 <code>AgentCore-Light.zip</code>，得到 <code>AgentCore-Light</code> 文件夹（主程序 <code>AgentCore-Light.exe</code> + <code>_internal</code>）。保持文件夹完整，不要只把 exe 单独拿出来。</li>
 <li>如使用 USB 连接，请使用支持数据传输的 Type-C 数据线；</li>
 <li>如使用蓝牙连接，请确认电脑具有蓝牙功能并已打开蓝牙。</li>
 </ol>
 <div class="callout callout-important" data-reveal><p>第一次运行 <code>AgentCore-Light.exe</code> 时，Windows 可能弹出“已保护你的电脑”，或者杀毒软件报警。<strong>这是未签名软件的正常现象，不是软件有问题</strong>，处理方法见下一节 <strong>2.2</strong>。</p></div>
+<div class="callout callout-tip" data-reveal><p>第一次运行成功后，程序会自动在桌面和开始菜单创建 <strong>AgentCore-Light</strong> 快捷方式。之后可以先退出程序，再删除解压出来的文件夹；下次从桌面快捷方式打开即可。</p></div>
 <h3 id="2-2-系统提示-不安全-怎么办"><a class="anchor" href="#2-2-系统提示-不安全-怎么办" aria-label="本节链接">#</a>2.2 系统提示“不安全”怎么办</h3>
 <p>AgentCore-Light 由一个独立开发者制作，<strong>没有购买付费的代码签名证书</strong>，也没有做发布者认证。所以第一次运行时，Windows 或杀毒软件可能会拦一下——<strong>这是缺少签名导致的，不是软件里有病毒</strong>。</p>
 <p><strong>为什么会被拦？</strong></p>
@@ -114,18 +121,18 @@
 </ul>
 <h3 id="2-3-开机"><a class="anchor" href="#2-3-开机" aria-label="本节链接">#</a>2.3 开机</h3>
 <ol>
-<li>长按设备按键约 <strong>3 秒</strong>。</li>
+<li>长按设备按键 <strong>3～6 秒</strong>。</li>
 <li>到达开机时间后，设备会立即显示开机灯效；</li>
-<li>开机后默认进入<strong>蓝牙模式</strong>，红灯闪烁表示正在等待电脑连接。</li>
+<li>首次开机进入<strong>蓝牙模式</strong>；之后会恢复上次选择的模式。红灯闪烁表示等待蓝牙连接，黄灯闪烁表示等待 USB 串口连接。</li>
 </ol>
 <h3 id="2-4-关机"><a class="anchor" href="#2-4-关机" aria-label="本节链接">#</a>2.4 关机</h3>
-<p>长按设备按键约 <strong>3 秒</strong>。达到时间后，设备会立即关闭状态灯并进入低功耗关机状态。</p>
-<blockquote><p>插入 USB 用于充电或 USB 通信，不会自动开机。需要使用设备时，仍需长按按键 3 秒开机。</p></blockquote>
+<p>长按设备按键 <strong>3～6 秒</strong>。达到时间后，设备会立即关闭状态灯并进入低功耗关机状态。</p>
+<blockquote><p>插入 USB 供电后设备会自动开机；未接 USB 时仍需长按按键 3～6 秒开机。</p></blockquote>
 <h2 id="3-使用蓝牙连接-推荐日常无线使用"><a class="anchor" href="#3-使用蓝牙连接-推荐日常无线使用" aria-label="本节链接">#</a>3. 使用蓝牙连接（推荐日常无线使用）</h2>
 <p>蓝牙模式适合设备放在桌面上、希望减少线缆的场景。</p>
 <h3 id="3-1-在-windows-中配对"><a class="anchor" href="#3-1-在-windows-中配对" aria-label="本节链接">#</a>3.1 在 Windows 中配对</h3>
 <ol>
-<li>开机后确认设备红灯正在闪烁。</li>
+<li>开机后确认设备红灯正在闪烁；如果是黄灯闪烁，短按一次按键切回蓝牙模式。</li>
 <li>打开 Windows：<strong>设置 → 蓝牙和设备 → 添加设备 → 蓝牙</strong>。</li>
 <li>在列表中选择 <strong><code>AgentCore-Light</code></strong>。</li>
 <li>按 Windows 提示完成配对。</li>
@@ -146,8 +153,8 @@
 <h3 id="4-1-切换到-usb-模式"><a class="anchor" href="#4-1-切换到-usb-模式" aria-label="本节链接">#</a>4.1 切换到 USB 模式</h3>
 <ol>
 <li>确保设备已经开机。</li>
-<li><strong>短按一次</strong>设备按键。</li>
-<li>黄灯开始闪烁，表示设备已切换到 USB 串口模式，正在等待电脑软件连接。</li>
+<li>如果设备红灯闪烁，<strong>短按一次</strong>按键；如果已经黄灯闪烁，无需切换。</li>
+<li>黄灯闪烁表示设备处于 USB 串口模式，正在等待电脑软件连接。</li>
 </ol>
 <h3 id="4-2-在电脑上连接"><a class="anchor" href="#4-2-在电脑上连接" aria-label="本节链接">#</a>4.2 在电脑上连接</h3>
 <ol>
@@ -159,7 +166,7 @@
 </ol>
 <p>如果软件停止 USB 串口服务，设备会自动回到黄灯闪烁状态，等待下一次连接。</p>
 <h2 id="5-在两种连接方式之间切换"><a class="anchor" href="#5-在两种连接方式之间切换" aria-label="本节链接">#</a>5. 在两种连接方式之间切换</h2>
-<p>设备开机后默认蓝牙模式。每次<strong>短按一次按键</strong>即可在两种模式之间切换：</p>
+<p>设备会记住上次选择的连接模式，下次开机自动恢复；首次使用默认蓝牙模式。每次<strong>短按一次按键</strong>即可在两种模式之间切换：</p>
 <div class="code-block" data-reveal><div class="code-bar"><i></i><i></i><i></i><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>蓝牙模式（红灯闪烁）
         ⇅ 短按按键
 USB 串口模式（黄灯闪烁）</code></pre></div>
@@ -232,7 +239,7 @@ USB 串口模式（黄灯闪烁）</code></pre></div>
 <h3 id="8-2-连续空闲自动熄灯-休眠"><a class="anchor" href="#8-2-连续空闲自动熄灯-休眠" aria-label="本节链接">#</a>8.2 连续空闲自动熄灯（休眠）</h3>
 <p>连续空闲 <strong>10 分钟</strong>（默认）后，设备会熄灭全部状态灯、进入休眠，进一步省电。休眠期间连接保持不断；AI 工具有新任务时，灯会<strong>自动亮回来，不需要按任何按键</strong>。</p>
 <h3 id="8-3-蓝牙断连自动关机"><a class="anchor" href="#8-3-蓝牙断连自动关机" aria-label="本节链接">#</a>8.3 蓝牙断连自动关机</h3>
-<p>蓝牙模式下，如果连续 <strong>5 分钟</strong>没有连接（例如电脑关机、蓝牙关闭或软件退出），设备会<strong>自动关机</strong>；<strong>插着 USB 充电时同样会</strong>进入关机状态。需要使用时，长按按键约 3 秒重新开机。</p>
+<p>蓝牙模式下，如果连续 <strong>5 分钟</strong>没有连接（例如电脑关机、蓝牙关闭或软件退出），设备会<strong>自动关机</strong>；<strong>插着 USB 充电时同样会</strong>进入关机状态。需要使用时，长按按键 3～6 秒重新开机。</p>
 <div class="callout callout-tip" data-reveal><p>上面两个时间都可以调整：空闲熄灯默认 10 分钟、断连关机默认 5 分钟，范围都是 0～3600 秒，设为 0 表示关闭对应的自动动作。开发者可通过 API 命令 <code>IDLE_SLEEP_SEC:</code>、<code>BT_DISCONNECT_OFF_SEC:</code> 修改（见 API 调用手册第 15 节）；普通用户如需修改，请联系售后。</p></div>
 <h3 id="8-4-充电与续航建议"><a class="anchor" href="#8-4-充电与续航建议" aria-label="本节链接">#</a>8.4 充电与续航建议</h3>
 <ul>
@@ -245,7 +252,7 @@ USB 串口模式（黄灯闪烁）</code></pre></div>
 <p>几乎都是误报。AgentCore-Light 没有购买代码签名证书，新版本下载量又少，容易被“宁可错杀”的规则拦下。软件只在本机运行、不向外部发送数据，具体说明和处理步骤见 <strong>2.2 系统提示“不安全”怎么办</strong>。</p>
 <h3 id="按住按键后设备没有开机"><a class="anchor" href="#按住按键后设备没有开机" aria-label="本节链接">#</a>按住按键后设备没有开机</h3>
 <ul>
-<li>请确认按键持续按住约 3 秒。</li>
+<li>请确认按键持续按住 3～6 秒。</li>
 <li>请先为设备充电后再试。</li>
 <li>USB 接入不会自动开机，仍需长按按键。</li>
 </ul>
@@ -276,7 +283,7 @@ USB 串口模式（黄灯闪烁）</code></pre></div>
 <h3 id="空闲一会儿-灯自己灭了"><a class="anchor" href="#空闲一会儿-灯自己灭了" aria-label="本节链接">#</a>空闲一会儿，灯自己灭了</h3>
 <p>不是故障：连续空闲 10 分钟设备会自动熄灯休眠，连接并没有断开，AI 工具有新任务时会自动亮回来，不需要按任何按键。详见 <strong>8.2 连续空闲自动熄灯（休眠）</strong>。</p>
 <h3 id="设备自己关机了"><a class="anchor" href="#设备自己关机了" aria-label="本节链接">#</a>设备自己关机了</h3>
-<p>蓝牙模式下连续 5 分钟没有连接（电脑关机、蓝牙关闭或软件退出），设备会自动关机，插着 USB 充电时也一样。长按按键约 3 秒即可重新开机。详见 <strong>8.3 蓝牙断连自动关机</strong>。</p>
+<p>蓝牙模式下连续 5 分钟没有连接（电脑关机、蓝牙关闭或软件退出），设备会自动关机，插着 USB 充电时也一样。长按按键 3～6 秒即可重新开机。详见 <strong>8.3 蓝牙断连自动关机</strong>。</p>
 <h2 id="10-使用注意事项"><a class="anchor" href="#10-使用注意事项" aria-label="本节链接">#</a>10. 使用注意事项</h2>
 <ul>
 <li>请勿自行拆开设备、短接接口或使用不匹配的电源。</li>
@@ -293,6 +300,7 @@ USB 串口模式（黄灯闪烁）</code></pre></div>
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>AgentCore-Light · 客户使用手册</span>
+      <span class="footer-qq">技术交流 QQ 群：<a href="https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=F0pOiClrtS-g2eFNRP9NhIEaekkg3x7q&amp;authKey=KC5Jwwr4%2Fv9%2FeLS6gsc%2FTGye7SPXuLK8seGKqnuEx4X2IOlXYDJqC5Gf7T4%2FGs6N&amp;noverify=0&amp;group_code=573109675" target="_blank" rel="noopener">573109675</a></span>
       <span class="footer-shop">官方店铺：<a href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener">AgentCore-Light 淘宝店 ↗</a></span>
     </div>
   </footer>

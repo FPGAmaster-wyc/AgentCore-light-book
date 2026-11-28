@@ -18,8 +18,9 @@
      6. 按键图
      7. 灯效速查补充
      8. 折叠问答（卡住了？）
-     9. 页脚完整手册入口
-     10. 响应式
+     9. 技术交流 QQ 群
+     10. 页脚完整手册入口
+     11. 响应式
    ========================================================================== */
 
 /* ---------- 0. 基础补充 ---------- */
@@ -433,7 +434,101 @@ html[lang="en"] .lamp-row { grid-template-columns: 200px minmax(0, 1fr); }
 .fix-body li::marker { color: var(--accent); }
 .fix-body code { word-break: break-all; }
 
-/* ---------- 9. 页脚完整手册入口 ---------- */
+/* ---------- 9. 技术交流 QQ 群 ---------- */
+/* 「卡住了？」解决不了时，客户往下滚一屏就能看到进群入口。
+   左侧是群号 + 一键加群，右侧是二维码：电脑上扫码，手机上有 QQ 可直接点按钮。
+   群二维码用白底 —— 深色模式下二维码如果跟着卡片变暗就扫不出来了。 */
+/* 顶栏是 sticky 的：从右上角「交流群」跳下来时给锚点留出顶栏高度，
+   否则卡片的大标题会被顶栏盖住。手机上顶栏会折成两行，留得更多。 */
+#qq { scroll-margin-top: 82px; }
+
+.qq-group {
+  display: grid;
+  gap: 22px 30px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 34px 0 0;
+  padding: 26px 28px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 70%);
+  box-shadow: var(--shadow-sm);
+}
+.qq-kicker {
+  margin: 0 0 6px;
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.qq-group h2 { margin: 0 0 8px; font-size: clamp(19px, 2.4vw, 23px); letter-spacing: -.03em; }
+.qq-desc { margin: 0; max-width: 56ch; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+.qq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 12px;
+  margin-top: 16px;
+}
+.qq-number {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.qq-number strong {
+  color: var(--ink-strong);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 16px;
+  letter-spacing: .06em;
+}
+.qq-copy,
+.qq-join {
+  padding: 9px 17px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.qq-copy {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.qq-copy:hover { border-color: var(--accent); color: var(--accent-ink); }
+.qq-copy.done { border-color: var(--green); color: var(--accent-ink); }
+.qq-join {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.qq-join:hover {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: #fff;
+  text-decoration: none;
+}
+.qq-qr { margin: 0; text-align: center; }
+.qq-qr img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.qq-qr figcaption { margin-top: 7px; color: var(--muted); font-size: 12.5px; }
+
+/* ---------- 10. 页脚完整手册入口 ---------- */
 .more-box {
   display: grid;
   gap: 16px 26px;
@@ -464,7 +559,7 @@ html[lang="en"] .lamp-row { grid-template-columns: 200px minmax(0, 1fr); }
   text-decoration: none;
 }
 
-/* ---------- 10. 响应式 ---------- */
+/* ---------- 11. 响应式 ---------- */
 /* 窄屏顶栏：这一页的导航和完整手册站一样多，品牌名会被挤到换行。
    品牌名不让它断行，「AgentCore-Light」折成两半很难看；中间那三色灯是纯装饰，
    窄屏上会和导航挤在一起，让位。这几条只影响快速上手站。 */
@@ -484,6 +579,9 @@ html[lang="en"] .lamp-row { grid-template-columns: 200px minmax(0, 1fr); }
   .detect-actions { justify-items: stretch; }
   .detect .download-btn { min-width: 0; }
   .more-box { grid-template-columns: minmax(0, 1fr); }
+  #qq { scroll-margin-top: 112px; }
+  .qq-group { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; }
+  .qq-qr { justify-self: start; }
   .lamp-row { grid-template-columns: minmax(0, 1fr); }
   .step { grid-template-columns: 36px minmax(0, 1fr); padding: 19px 18px; gap: 0 14px; }
   .step-num { width: 36px; height: 36px; font-size: 16px; }

@@ -39,6 +39,12 @@
         <a class="tab" href="macos.html">macOS</a>
         <a class="tab active" href="linux.html" aria-current="page">Linux</a>
         <a class="tab" href="api.html">API调用手册</a>
+        <a class="tab tab-qq" href="index.html#qq" title="技术交流 · 问题反馈"><svg class="tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4.6 5.2h14.8v9.6h-7.9l-4.6 3.7v-3.7H4.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="9" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="12.5" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="16" cy="10" r="1.05" fill="currentColor"/>
+          </svg>交流群</a>
         <a class="tab tab-shop" href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener" title="官方店铺 · 售后与配件">官方店铺</a>
         <a class="tab tab-lang" href="en/linux.html" hreflang="en" lang="en" title="Switch to English" data-lang="en">EN</a>
         <button class="icon-btn" id="printBtn" type="button" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">🖨️</button>
@@ -59,14 +65,14 @@
       </details>
       <article class="guide-content">
 <h1 id="agentcore-light-linux-客户使用手册">AgentCore-Light Linux 客户使用手册</h1>
-<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">第一步 · 下载软件</span><h2>下载 Linux 客户端</h2><p>适用于 x86_64 Linux。解压后执行 <code>chmod +x AgentCore-Light</code>。</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light-linux.tar.gz" download>下载 Linux 版 <span>↓</span></a><p class="download-version">当前版本 v2.1.2</p></div></div></section>
+<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">第一步 · 下载软件</span><h2>下载 Linux 客户端</h2><p>适用于 x86_64 Linux。解压后执行 <code>chmod +x AgentCore-Light</code>。</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light-linux.tar.gz" download>下载 Linux 版 <span>↓</span></a><p class="download-version">当前版本 v2.4.2</p></div></div></section>
 <aside class="download-note" data-reveal><p class="download-note-title">第一次运行被系统拦住了？</p><p class="download-note-intro">软件没有进入发行版软件仓库、也没有仓库签名，下载时提示“不安全”属于正常现象，<strong>不是病毒</strong>。</p><ul><li><strong>浏览器提示“此文件不常下载，可能不安全”</strong> → 在下载列表里选“保留”</li><li><strong>压缩包被自动删除</strong> → 在下载记录或安全软件里选“恢复”/“保留”，再重新解压</li><li><strong>安全软件报警</strong> → 在它的信任区 / 白名单里添加 <code>AgentCore-Light</code></li></ul><a class="download-note-more" href="#2-2-浏览器或安全软件提示-不安全-怎么办">看详细说明 → 2.2 浏览器或安全软件提示“不安全”怎么办</a></aside>
 <div class="meta" data-reveal><p>适用产品：AgentCore-Light 桌面状态指示灯</p><p>适用软件：AgentCore-Light Linux 客户端</p></div>
 <div class="callout callout-important" data-reveal><p><strong>磁铁片粘贴与售后提醒</strong></p><p>包装内附有磁铁片，方便将设备固定在合适的位置。请在收到商品后，先完成开机、连接、灯光、蜂鸣器等全部功能测试，再决定粘贴位置。<strong>磁铁片撕开背胶并粘贴后，不支持无理由退货。</strong>如发现商品异常，请勿粘贴，先联系售后处理。</p></div>
 <div class="callout callout-note" data-reveal><p><strong>包装内附有一片酒精棉片</strong></p><p>设备在出厂组装和测试时会接触工作台，外壳上可能留下少量灰尘或指纹，属于正常现象——用包装内附带的酒精棉片擦拭一遍即可擦净。<strong>每台设备出厂前都做过完整功能测试</strong>，灯效、蜂鸣器、按键均确认正常，功能没有问题，请放心使用。</p></div>
 <p>AgentCore-Light 通过三色灯和提示音展示电脑或 AI 工具的工作状态。Linux 用户可使用蓝牙无线连接，也可通过 USB 数据线有线连接。</p>
 <h2 id="1-状态速查"><a class="anchor" href="#1-状态速查" aria-label="本节链接">#</a>1. 状态速查</h2>
-<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>指示状态</th><th>含义</th><th>您需要做什么</th></tr><tr><td><span class="chip chip-all">三色灯短暂亮起</span></td><td>设备正在开机</td><td>等待进入连接状态</td></tr><tr><td><span class="chip chip-red chip-blink">红灯闪烁</span></td><td>蓝牙模式，等待电脑连接</td><td>在 AgentCore-Light 中启动蓝牙模式</td></tr><tr><td><span class="chip chip-yellow chip-blink">黄灯闪烁</span></td><td>USB 串口模式，等待电脑软件连接</td><td>插入 USB 数据线，并在软件中启动 USB 串口模式</td></tr><tr><td><span class="chip chip-green chip-breathe">绿灯呼吸</span></td><td>当前连接方式已建立，设备处于空闲待命状态</td><td>可以开始使用软件或 AI 工具</td></tr><tr><td><span class="chip chip-off">所有状态灯熄灭</span></td><td>设备已关机</td><td>长按按键 3 秒开机</td></tr></tbody></table></div>
+<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>指示状态</th><th>含义</th><th>您需要做什么</th></tr><tr><td><span class="chip chip-all">三色灯短暂亮起</span></td><td>设备正在开机</td><td>等待进入连接状态</td></tr><tr><td><span class="chip chip-red chip-blink">红灯闪烁</span></td><td>蓝牙模式，等待电脑连接</td><td>在 AgentCore-Light 中启动蓝牙模式</td></tr><tr><td><span class="chip chip-yellow chip-blink">黄灯闪烁</span></td><td>USB 串口模式，等待电脑软件连接</td><td>插入 USB 数据线，并在软件中启动 USB 串口模式</td></tr><tr><td><span class="chip chip-green chip-breathe">绿灯呼吸</span></td><td>当前连接方式已建立，设备处于空闲待命状态</td><td>可以开始使用软件或 AI 工具</td></tr><tr><td><span class="chip chip-off">所有状态灯熄灭</span></td><td>设备已关机</td><td>长按按键 3～6 秒开机</td></tr></tbody></table></div>
 <blockquote><p>「绿灯呼吸」指绿灯缓慢地一亮一暗，表示设备已连接、正在待命，不是闪烁也不是故障。</p></blockquote>
 <h2 id="2-安装与启动-linux-软件"><a class="anchor" href="#2-安装与启动-linux-软件" aria-label="本节链接">#</a>2. 安装与启动 Linux 软件</h2>
 <h3 id="2-1-安装步骤"><a class="anchor" href="#2-1-安装步骤" aria-label="本节链接">#</a>2.1 安装步骤</h3>
@@ -109,12 +115,11 @@
 <h2 id="4-开机-关机和模式切换"><a class="anchor" href="#4-开机-关机和模式切换" aria-label="本节链接">#</a>4. 开机、关机和模式切换</h2>
 <h3 id="开机与关机"><a class="anchor" href="#开机与关机" aria-label="本节链接">#</a>开机与关机</h3>
 <ul>
-<li><strong>开机：</strong>长按设备按键约 3 秒；设备默认进入蓝牙模式，红灯闪烁。</li>
-<li><strong>关机：</strong>长按设备按键约 3 秒；达到时间后设备关闭状态灯并进入低功耗状态。</li>
-<li>插入 USB 不会自动开机，需要使用时仍需长按按键。</li>
+<li><strong>开机：</strong>未接 USB 时长按设备按键 3～6 秒；插入 USB 供电后自动开机。首次开机进入蓝牙模式，之后恢复上次选择的模式。</li>
+<li><strong>关机：</strong>长按设备按键 3～6 秒；达到时间后设备关闭状态灯并进入低功耗状态。</li>
 </ul>
 <h3 id="切换连接方式"><a class="anchor" href="#切换连接方式" aria-label="本节链接">#</a>切换连接方式</h3>
-<p>短按一次设备按键即可在两种模式之间切换：</p>
+<p>设备会记住上次选择的模式，下次开机自动恢复。短按一次设备按键即可在两种模式之间切换：</p>
 <div class="code-block" data-reveal><div class="code-bar"><i></i><i></i><i></i><span class="code-lang">text</span><button class="copy-btn" type="button">复制</button></div><pre><code>蓝牙模式（红灯闪烁）
         ⇅ 短按按键
 USB 串口模式（黄灯闪烁）</code></pre></div>
@@ -161,7 +166,7 @@ USB 串口模式（黄灯闪烁）</code></pre></div>
 <h3 id="9-2-连续空闲自动熄灯-休眠"><a class="anchor" href="#9-2-连续空闲自动熄灯-休眠" aria-label="本节链接">#</a>9.2 连续空闲自动熄灯（休眠）</h3>
 <p>连续空闲 <strong>10 分钟</strong>（默认）后，设备会熄灭全部状态灯、进入休眠，进一步省电。休眠期间连接保持不断；AI 工具有新任务时，灯会<strong>自动亮回来，不需要按任何按键</strong>。</p>
 <h3 id="9-3-蓝牙断连自动关机"><a class="anchor" href="#9-3-蓝牙断连自动关机" aria-label="本节链接">#</a>9.3 蓝牙断连自动关机</h3>
-<p>蓝牙模式下，如果连续 <strong>5 分钟</strong>没有连接（例如电脑关机、蓝牙关闭或软件退出），设备会<strong>自动关机</strong>；<strong>插着 USB 充电时同样会</strong>进入关机状态。需要使用时，长按按键约 3 秒重新开机。</p>
+<p>蓝牙模式下，如果连续 <strong>5 分钟</strong>没有连接（例如电脑关机、蓝牙关闭或软件退出），设备会<strong>自动关机</strong>；<strong>插着 USB 充电时同样会</strong>进入关机状态。需要使用时，长按按键 3～6 秒重新开机。</p>
 <div class="callout callout-tip" data-reveal><p>上面两个时间都可以调整：空闲熄灯默认 10 分钟、断连关机默认 5 分钟，范围都是 0～3600 秒，设为 0 表示关闭对应的自动动作。开发者可通过 API 命令 <code>IDLE_SLEEP_SEC:</code>、<code>BT_DISCONNECT_OFF_SEC:</code> 修改（见 API 调用手册第 15 节）；普通用户如需修改，请联系售后。</p></div>
 <h3 id="9-4-充电与续航"><a class="anchor" href="#9-4-充电与续航" aria-label="本节链接">#</a>9.4 充电与续航</h3>
 <ul>
@@ -199,7 +204,7 @@ USB 串口模式（黄灯闪烁）</code></pre></div>
 <h3 id="空闲一会儿-灯自己灭了"><a class="anchor" href="#空闲一会儿-灯自己灭了" aria-label="本节链接">#</a>空闲一会儿，灯自己灭了</h3>
 <p>不是故障：连续空闲 10 分钟设备会自动熄灯休眠，连接并没有断开，AI 工具有新任务时会自动亮回来，不需要按任何按键。详见 <strong>9.2 连续空闲自动熄灯（休眠）</strong>。</p>
 <h3 id="设备自己关机了"><a class="anchor" href="#设备自己关机了" aria-label="本节链接">#</a>设备自己关机了</h3>
-<p>蓝牙模式下连续 5 分钟没有连接（电脑关机、蓝牙关闭或软件退出），设备会自动关机，插着 USB 充电时也一样。长按按键约 3 秒即可重新开机。详见 <strong>9.3 蓝牙断连自动关机</strong>。</p>
+<p>蓝牙模式下连续 5 分钟没有连接（电脑关机、蓝牙关闭或软件退出），设备会自动关机，插着 USB 充电时也一样。长按按键 3～6 秒即可重新开机。详见 <strong>9.3 蓝牙断连自动关机</strong>。</p>
 <h2 id="11-使用注意事项"><a class="anchor" href="#11-使用注意事项" aria-label="本节链接">#</a>11. 使用注意事项</h2>
 <ul>
 <li>请勿自行拆开设备、短接接口或使用不匹配的电源。</li>
@@ -215,6 +220,7 @@ USB 串口模式（黄灯闪烁）</code></pre></div>
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>AgentCore-Light · 客户使用手册</span>
+      <span class="footer-qq">技术交流 QQ 群：<a href="https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=F0pOiClrtS-g2eFNRP9NhIEaekkg3x7q&amp;authKey=KC5Jwwr4%2Fv9%2FeLS6gsc%2FTGye7SPXuLK8seGKqnuEx4X2IOlXYDJqC5Gf7T4%2FGs6N&amp;noverify=0&amp;group_code=573109675" target="_blank" rel="noopener">573109675</a></span>
       <span class="footer-shop">官方店铺：<a href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener">AgentCore-Light 淘宝店 ↗</a></span>
     </div>
   </footer>

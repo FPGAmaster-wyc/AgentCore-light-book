@@ -39,6 +39,12 @@
         <a class="tab" href="macos.html">macOS</a>
         <a class="tab" href="linux.html">Linux</a>
         <a class="tab active" href="api.html" aria-current="page">API调用手册</a>
+        <a class="tab tab-qq" href="index.html#qq" title="技术交流 · 问题反馈"><svg class="tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4.6 5.2h14.8v9.6h-7.9l-4.6 3.7v-3.7H4.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="9" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="12.5" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="16" cy="10" r="1.05" fill="currentColor"/>
+          </svg>交流群</a>
         <a class="tab tab-shop" href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener" title="官方店铺 · 售后与配件">官方店铺</a>
         <a class="tab tab-lang" href="en/api.html" hreflang="en" lang="en" title="Switch to English" data-lang="en">EN</a>
         <button class="icon-btn" id="printBtn" type="button" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">🖨️</button>
@@ -59,7 +65,7 @@
       </details>
       <article class="guide-content">
 <h1 id="agentcore-设备-api1-调用手册">AgentCore 设备 API1 调用手册</h1>
-<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">第一步 · 下载例程</span><h2>下载 Python 例程</h2><p>压缩包里是本手册的 Markdown 原文和 <code>agentcore_api.py</code>（封装了收发、会话续期、场景上传、事件分发）。例程可直接放进你的项目，需要 Python 3 和 <code>pyserial</code>；两个文件也可以整包交给你的 AI 当上下文。</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-API-Python.zip" download>下载 Python 例程 <span>↓</span></a><p class="download-version">适用固件 v0.5.8-jl-breath-bright</p></div></div></section>
+<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">第一步 · 下载例程</span><h2>下载 Python 例程</h2><p>压缩包里是本手册的 Markdown 原文和 <code>agentcore_api.py</code>（封装了收发、会话续期、场景上传、事件分发）。例程可直接放进你的项目，需要 Python 3 和 <code>pyserial</code>；两个文件也可以整包交给你的 AI 当上下文。</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-API-Python.zip" download>下载 Python 例程 <span>↓</span></a><p class="download-version">适用固件 v0.5.14-jl-charge300</p></div></div></section>
 <div class="callout callout-important" data-reveal><p>本 API 适用于 <strong>2026 年 10 月 1 日之后发货的设备</strong>。更早发货的设备出厂固件较旧，不支持本手册描述的 API；如需使用，请联系售后确认能否升级固件。</p><p>第 15 节的休眠设置需要 <strong>v0.5.3 及以上固件</strong>；在更早的固件上这两条命令会被当作未知命令。</p></div>
 <p>适用固件：<code>v0.5.3-jl-sleep</code>，AC696N / BR25。本次 API 是固件中的文本协议，可通过 USB CDC 串口或 Bluetooth Classic SPP/RFCOMM 使用；Python 客户端示例见本页顶部的下载入口。v0.5.1 新增按键查询、订阅和会话内短按接管（第 14 节）；v0.5.3 新增待机休眠与自动关机的设置与上报（第 15 节）。</p>
 <p>客户可以独立控制红、黄、绿三颗灯，使用闪烁、呼吸、渐变、自定义步骤和蜂鸣器音符；不需要为每种业务改固件。</p>
@@ -74,7 +80,7 @@
 </ol>
 <h3 id="蓝牙-spp"><a class="anchor" href="#蓝牙-spp" aria-label="本节链接">#</a>蓝牙 SPP</h3>
 <ol>
-<li>设备开机默认蓝牙模式，在 Windows 设置中配对 AgentCore-Light。</li>
+<li>首次开机默认蓝牙模式；之后恢复上次通过按键选择的模式。如当前是 USB 串口模式，短按设备按键切回蓝牙模式，再在 Windows 设置中配对 AgentCore-Light。</li>
 <li>找到该设备 <code>JL_SPP</code> 的传出/Outgoing COM 口并打开。历史示例是 COM49，实际端口以本机为准。</li>
 <li>与 USB 使用相同文本协议。Windows 音频连接本身不是 SPP 数据通道，必须打开对应 SPP 端口。</li>
 </ol>
@@ -224,9 +230,9 @@ with AgentCoreAPI(&quot;COM49&quot;) as api:
 <p><code>SAVE=1</code> 可以把设置保存到设备，但不承诺跨不同配置布局自动保留旧数据 —— 需要保留的设置请在升级前自行记录。</p>
 <p>v0.5.3 起，固件在升级时会自动迁移旧布局中的设置（总亮度、蜂鸣器开关、总响度、低电量提醒），升级后不再需要手工重设这几项；仍建议升级后核对一遍，并按第 15 节确认两个休眠时间的默认值是否符合预期。</p>
 <h2 id="14-按键查询-订阅与短按接管-v0-5-1-新增"><a class="anchor" href="#14-按键查询-订阅与短按接管-v0-5-1-新增" aria-label="本节链接">#</a>14. 按键查询、订阅与短按接管（v0.5.1 新增）</h2>
-<p>设备只有一个实体按键（当前板级配置 PB6，按下为低电平）。API 的按键控制只影响开机后的短按，不能关闭长按关机，也不能通过 API 给设备开机。现有 50ms 扫描与约 3 秒长按开关机逻辑不变。</p>
+<p>设备只有一个实体按键（当前板级配置 PB6，按下为低电平）。API 的按键控制只影响开机后的短按，不能关闭长按关机，也不能通过 API 给设备开机。现有 50ms 扫描与 3～6 秒长按开关机逻辑不变。</p>
 <h3 id="14-1-默认模式和接管模式"><a class="anchor" href="#14-1-默认模式和接管模式" aria-label="本节链接">#</a>14.1 默认模式和接管模式</h3>
-<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>模式</th><th>开机后短按</th><th>长按约 3 秒</th></tr><tr><td>DEFAULT（默认）</td><td>切换蓝牙/USB 串口模式</td><td>保持原有开关机行为</td></tr><tr><td>APPLICATION（API 接管）</td><td>不切换通信模式；订阅后上报 CLICK，由客户程序决定用途</td><td>保持原有关机行为，API 不能禁用</td></tr></tbody></table></div>
+<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>模式</th><th>开机后短按</th><th>长按 3～6 秒</th></tr><tr><td>DEFAULT（默认）</td><td>切换蓝牙/USB 串口模式</td><td>保持原有开关机行为</td></tr><tr><td>APPLICATION（API 接管）</td><td>不切换通信模式；订阅后上报 CLICK，由客户程序决定用途</td><td>保持原有关机行为，API 不能禁用</td></tr></tbody></table></div>
 <ul>
 <li>设备每次启动、建立新 API 会话时均为 DEFAULT，且没有订阅。SESSION.OPEN 本身不接管按键。</li>
 <li>同一个 TOKEN 对已存在会话重复 OPEN 只更新租约，不重置已选的按键模式和订阅；只有释放后重新建立的会话才回到默认。</li>
@@ -282,7 +288,7 @@ with AgentCoreAPI(&quot;COM49&quot;) as api:
 <p>wait_button() 和 wait_scene() 消费同一个事件队列，不要同时运行或让多个线程争抢事件。需要同时处理场景、按键等事件时，统一读取 api.events，在一个业务线程中按 EVENT 分发。on_event 回调运行在串口读取线程，不能在回调里直接调用 api.request()/led()/tone() 等等待回执的方法，否则会阻塞读取；应通过自己的线程安全队列把事件交给业务线程。</p>
 <h3 id="14-4-上板测试"><a class="anchor" href="#14-4-上板测试" aria-label="本节链接">#</a>14.4 上板测试</h3>
 <ol>
-<li>不运行 API，短按应照常切换蓝牙/串口，长按约 3 秒仍关机。</li>
+<li>不运行 API，短按应照常切换蓝牙/串口，长按 3～6 秒仍关机。</li>
 <li>只 OPEN，不发送 BUTTON.MODE，短按仍是模式切换。</li>
 <li>运行 --button-demo，短按时收到 CLICK 且通信不切换。</li>
 <li>APPLICATION 下反复短按，检查一次松开只产生一个 CLICK；长按关机不产生 CLICK。</li>
@@ -315,6 +321,7 @@ BT_DISCONNECT_OFF_SEC:300</code></pre></div>
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>AgentCore-Light · 客户使用手册</span>
+      <span class="footer-qq">技术交流 QQ 群：<a href="https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=F0pOiClrtS-g2eFNRP9NhIEaekkg3x7q&amp;authKey=KC5Jwwr4%2Fv9%2FeLS6gsc%2FTGye7SPXuLK8seGKqnuEx4X2IOlXYDJqC5Gf7T4%2FGs6N&amp;noverify=0&amp;group_code=573109675" target="_blank" rel="noopener">573109675</a></span>
       <span class="footer-shop">官方店铺：<a href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener">AgentCore-Light 淘宝店 ↗</a></span>
     </div>
   </footer>

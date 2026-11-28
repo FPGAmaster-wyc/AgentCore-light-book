@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- data-lang 是构建时写死的「这一页是什么语言」，绝不从网址推导；
-     data-autolang 只出现在两个首页上 —— 四本手册页没有这个属性，
-     所以中文客户把 /en/windows.html 分享给别人时，对方不会被弹走。 -->
+     data-autolang 只出现在四个首页上（产品中心 ×2 + 产品快速上手 ×2）——
+     所有手册页都没有这个属性，所以中文客户把 /light/en/windows.html
+     分享给别人时，对方不会被弹走。 -->
 <html lang="zh-CN" data-lang="zh" data-autolang>
 <head>
   <meta charset="utf-8">
@@ -196,6 +197,14 @@
       <div class="header-lamps" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
       <nav class="header-nav" aria-label="页面导航">
         <a class="tab" href="api.html">API调用手册</a>
+        <a class="tab tab-qq" href="#qq" title="技术交流 · 问题反馈">
+          <svg class="tab-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4.6 5.2h14.8v9.6h-7.9l-4.6 3.7v-3.7H4.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="9" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="12.5" cy="10" r="1.05" fill="currentColor"/>
+            <circle cx="16" cy="10" r="1.05" fill="currentColor"/>
+          </svg>交流群
+        </a>
         <a class="tab tab-shop" href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener" title="官方店铺 · 售后与配件">官方店铺</a>
         <a class="tab tab-lang" href="en/index.html" hreflang="en" lang="en" title="Switch to English" data-lang="en">EN</a>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">🌙</button>
@@ -206,9 +215,9 @@
   <main class="wrap home" id="content">
 
     <section class="hero">
-      <p class="hero-label">开箱设置指南</p>
+      <p class="hero-label">AI 状态红绿灯 · 开箱设置指南</p>
       <h1>3 分钟用起来</h1>
-      <p class="hero-sub">按下面四步完成设置，设备就会跟着你的 AI 工具亮起来。遇到问题，请查看最后的「卡住了？」。</p>
+      <p class="hero-sub">按下面四步完成设置，设备就会跟着你的 AI 工具亮起来。遇到问题，请查看最后的「卡住了？」，或加入技术交流群直接问。</p>
     </section>
 
     <!-- ================= 开箱提醒 =================
@@ -238,7 +247,7 @@
       <div class="detect-main">
         <p class="detect-kicker" id="detectKicker">请确认你的电脑系统</p>
         <h2 class="detect-title">下载并安装客户端</h2>
-        <p class="detect-note os-only" data-for="windows">解压后双击 <code>AgentCore-Light.exe</code> 即可运行。无需安装驱动，也无需联网。</p>
+        <p class="detect-note os-only" data-for="windows">解压后双击文件夹里的 <code>AgentCore-Light.exe</code> 即可运行；第一次运行成功后会创建桌面快捷方式，之后解压文件夹可以删。无需安装驱动，也无需联网。</p>
         <p class="detect-note os-only" data-for="macos">解压后把 <code>AgentCore-Light.app</code> 拖进「应用程序」文件夹。</p>
         <p class="detect-note os-only" data-for="linux">解压后在终端中赋予执行权限并运行。无需 Python 环境。</p>
 
@@ -252,15 +261,15 @@
       <div class="detect-actions">
         <div class="download-item os-only" data-for="windows">
           <a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light.zip" download>下载 Windows 版 <span>↓</span></a>
-          <p class="download-version">当前版本 v2.1.2 · Windows 10 / 11</p>
+          <p class="download-version">当前版本 v2.4.9 · Windows 10 / 11</p>
         </div>
         <div class="download-item os-only" data-for="macos">
           <a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light-mac.zip" download>下载 macOS 版 <span>↓</span></a>
-          <p class="download-version">当前版本 v2.1.2 · Intel 与 Apple 芯片通用</p>
+          <p class="download-version">当前版本 v2.4.9 · Intel 与 Apple 芯片通用</p>
         </div>
         <div class="download-item os-only" data-for="linux">
           <a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light-linux.tar.gz" download>下载 Linux 版 <span>↓</span></a>
-          <p class="download-version">当前版本 v2.1.2 · x86_64</p>
+          <p class="download-version">当前版本 v2.4.2 · x86_64</p>
         </div>
       </div>
     </section>
@@ -274,8 +283,8 @@
         <div class="step-num" aria-hidden="true">1</div>
         <div class="step-body">
           <h3>长按按键，开机 <span class="step-tag">所有系统一样</span></h3>
-          <p>按住设备上的按键约 <strong>3 秒</strong>后松开。三色灯会短暂亮起，随后停在<strong>红灯闪烁</strong>——表示设备已开机，正在等待连接。</p>
-          <p>插入 USB 线不会自动开机，仍需长按按键。关机同样长按 3 秒。</p>
+          <p>按住设备上的按键 <strong>3～6 秒</strong>后松开。三色灯会短暂亮起，随后停在<strong>红灯闪烁</strong>——表示设备已开机，正在等待连接。</p>
+          <p>插入 USB 线不会自动开机，仍需长按按键。关机同样长按 3～6 秒。</p>
         </div>
       </li>
 
@@ -286,8 +295,9 @@
 
           <div class="os-only" data-for="windows">
             <ol>
-              <li>在上方下载 <code>AgentCore-Light.zip</code>，解压得到 <code>AgentCore-Light.exe</code>。</li>
-              <li>双击 <code>AgentCore-Light.exe</code> 运行。客户端会打开一个浏览器页面，即控制台。</li>
+              <li>在上方下载 <code>AgentCore-Light.zip</code>，解压得到 <code>AgentCore-Light</code> 文件夹（里面有 <code>AgentCore-Light.exe</code> 和 <code>_internal</code>）。</li>
+              <li>双击文件夹里的 <code>AgentCore-Light.exe</code> 运行；不要把 exe 从文件夹里单独拿出来。客户端会打开一个浏览器页面，即控制台。</li>
+              <li>第一次运行成功后，程序会自动在桌面和开始菜单创建 <strong>AgentCore-Light</strong> 快捷方式。之后可以先退出程序，再删除解压出来的文件夹；下次从桌面快捷方式打开即可。</li>
             </ol>
             <div class="callout callout-important">
               <p><strong>Windows 弹「已保护你的电脑」怎么办？</strong></p>
@@ -461,7 +471,7 @@
       </div>
       <div class="lamp-row">
         <span class="chip chip-off">所有状态灯熄灭</span>
-        <p class="lamp-mean">已关机。长按按键 3 秒重新开机。</p>
+        <p class="lamp-mean">已关机。长按按键 3～6 秒重新开机。</p>
       </div>
     </div>
 
@@ -509,9 +519,9 @@
       <article class="key-card" data-reveal>
         <div class="key-figure">
           <span class="key-cap key-hold" aria-hidden="true"></span>
-          <strong>长按 3 秒</strong>
+          <strong>长按 3～6 秒</strong>
         </div>
-        <p><strong>开机</strong>和<strong>关机</strong>都是长按 3 秒。关机后所有状态灯熄灭，最为省电；插入 USB 线也不会自动开机，仍需长按按键。</p>
+        <p><strong>开机</strong>和<strong>关机</strong>都是长按 3～6 秒。关机后所有状态灯熄灭，最为省电；插入 USB 线也不会自动开机，仍需长按按键。</p>
       </article>
       <article class="key-card" data-reveal>
         <div class="key-figure">
@@ -529,7 +539,7 @@
 
     <!-- ================= 卡住了 ================= -->
     <h2 class="section-title" id="fixes">卡住了？</h2>
-    <p class="section-sub">下面这几条能解决绝大多数问题，点开即可查看。</p>
+    <p class="section-sub">下面这几条能解决绝大多数问题，点开即可查看。仍然解决不了，请进下面的技术交流群。</p>
     <div class="fixes">
       <details class="fix" data-reveal>
         <summary>红灯一直在闪，连不上</summary>
@@ -579,7 +589,7 @@
         <summary>设备自己关机了</summary>
         <div class="fix-body">
           <p><strong>同样属于正常现象。</strong>蓝牙模式下，连续 5 分钟无连接（电脑关机、蓝牙关闭或客户端退出）设备会自动关机以节省电量，<strong>即使正在通过 USB 充电也会关机</strong>。</p>
-          <p>长按按键 3 秒即可重新开机。该时长同样可以调整或关闭，详见完整手册。</p>
+          <p>长按按键 3～6 秒即可重新开机。该时长同样可以调整或关闭，详见完整手册。</p>
         </div>
       </details>
 
@@ -591,6 +601,30 @@
         </div>
       </details>
     </div>
+
+    <!-- ================= 技术交流 QQ 群 =================
+         群号：573109675（极客DIY交流群 / AI畅聊群）
+         群号、加群链接、二维码三处要一起改：
+           · 群号：下面 qq-number 里的文字和 qq-copy 的 data-copy 要一致
+           · 加群链接：qq-join 和页脚 footer-qq 的 href
+           · 二维码：assets/qq-group.png
+         四本手册页由 build_html.mjs 生成，群号和链接写在该文件顶部。 -->
+    <section class="qq-group" id="qq" data-reveal>
+      <div class="qq-main">
+        <p class="qq-kicker">技术交流 · 问题反馈</p>
+        <h2>还有问题？进群直接问</h2>
+        <p class="qq-desc">装不上、连不上、灯不亮，或者对功能有建议，都欢迎在「极客DIY交流群（AI畅聊群）」里直接说。新版本和固件更新也会在群内第一时间通知。</p>
+        <div class="qq-actions">
+          <span class="qq-number">群号 <strong>573109675</strong></span>
+          <button class="qq-copy" type="button" data-copy="573109675">复制群号</button>
+          <a class="qq-join" href="https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=F0pOiClrtS-g2eFNRP9NhIEaekkg3x7q&amp;authKey=KC5Jwwr4%2Fv9%2FeLS6gsc%2FTGye7SPXuLK8seGKqnuEx4X2IOlXYDJqC5Gf7T4%2FGs6N&amp;noverify=0&amp;group_code=573109675" target="_blank" rel="noopener">一键加群 ↗</a>
+        </div>
+      </div>
+      <figure class="qq-qr">
+        <img src="assets/qq-group.png" width="150" height="150" alt="极客DIY交流群（AI畅聊群）QQ 群二维码，群号 573109675">
+        <figcaption>手机 QQ 扫码加群</figcaption>
+      </figure>
+    </section>
 
     <!-- ================= 通向完整手册 ================= -->
     <section class="more-box" data-reveal>
@@ -613,6 +647,7 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>AgentCore-Light · 快速上手</span>
+      <span class="footer-qq">技术交流 QQ 群：<a href="https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=F0pOiClrtS-g2eFNRP9NhIEaekkg3x7q&amp;authKey=KC5Jwwr4%2Fv9%2FeLS6gsc%2FTGye7SPXuLK8seGKqnuEx4X2IOlXYDJqC5Gf7T4%2FGs6N&amp;noverify=0&amp;group_code=573109675" target="_blank" rel="noopener">573109675</a></span>
       <span class="footer-shop">官方店铺：<a href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener">AgentCore-Light 淘宝店 ↗</a></span>
     </div>
   </footer>

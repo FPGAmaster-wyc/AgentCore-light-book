@@ -39,6 +39,7 @@
         <a class="tab" href="macos.html">macOS</a>
         <a class="tab" href="linux.html">Linux</a>
         <a class="tab" href="api.html">API Manual</a>
+        
         <a class="tab tab-shop" href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener" title="Official store · Support and accessories">Official store</a>
         <a class="tab tab-lang" href="../windows.html" hreflang="zh-CN" lang="zh" title="切换到中文" data-lang="zh">中文</a>
         <button class="icon-btn" id="printBtn" type="button" aria-label="Print or save as PDF" title="Print / Save as PDF">🖨️</button>
@@ -59,26 +60,27 @@
       </details>
       <article class="guide-content">
 <h1 id="agentcore-light-user-manual">AgentCore-Light User Manual</h1>
-<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">Step 1 · Download the app</span><h2>Download the Windows app</h2><p>For Windows 10 / 11. Unzip the download, then double-click <code>AgentCore-Light.exe</code> inside.</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light.zip" download>Download for Windows <span>↓</span></a><p class="download-version">Version v2.1.2</p></div></div></section>
+<section class="download-panel" id="download-panel" data-reveal><div class="download-panel-copy"><span class="download-panel-kicker">Step 1 · Download the app</span><h2>Download the Windows app</h2><p>For Windows 10 / 11. Unzip the download, keep the <code>AgentCore-Light</code> folder intact, then double-click <code>AgentCore-Light.exe</code> inside.</p></div><div class="download-panel-actions"><div class="download-item"><a class="download-btn" href="https://github.com/FPGAmaster-wyc/AgentCore-light-book/releases/latest/download/AgentCore-Light.zip" download>Download for Windows <span>↓</span></a><p class="download-version">Version v2.4.9</p></div></div></section>
 <aside class="download-note" data-reveal><p class="download-note-title">Blocked by your system the first time?</p><p class="download-note-intro">The app has no paid code-signing certificate, so Windows or your antivirus flagging it is normal — <strong>it is not a virus</strong>.</p><ul><li><strong>“Windows protected your PC”</strong> → Click “More info”, then “Run anyway”</li><li><strong>Your browser says “isn’t commonly downloaded”</strong> → Choose “Keep” in the download list</li><li><strong>Your antivirus warns, or quarantines the file</strong> → Add it to your antivirus’s exclusions. If it was quarantined, restore it from “Windows Security → Protection history”</li></ul><a class="download-note-more" href="#2-2-what-to-do-when-your-system-says-not-safe">Read the details → 2.2 What to do when your system says “not safe”</a></aside>
 <div class="meta" data-reveal><p>Applies to product: AgentCore-Light desktop status light</p><p>Applies to software: AgentCore-Light Windows app</p></div>
 <div class="callout callout-important" data-reveal><p><strong>The magnetic plate, and returns</strong></p><p>A magnetic plate is included so you can mount the device wherever it suits you. Please power it on and test everything first — power, connection, lights, buzzer — before you decide where to stick it. <strong>Once the backing is peeled off the magnetic plate and it is attached, the item can no longer be returned under our no-questions-asked policy.</strong> If anything seems wrong with the device, do not peel it — contact us first.</p></div>
 <div class="callout callout-note" data-reveal><p><strong>An alcohol wipe is included</strong></p><p>The device is handled on the workbench during assembly and testing, so a little dust or a fingerprint on the shell is normal — one wipe with the alcohol pad in the box clears it. <strong>Every unit is fully function-tested before it leaves the factory</strong>: lights, buzzer and button are all confirmed working. There is nothing wrong with your unit.</p></div>
 <p>AgentCore-Light is a desktop device that shows what your computer is doing through three coloured lights and a buzzer. It connects over Bluetooth or over a USB cable. The desktop app lets you drive the lights and buzzer by hand, and it can also connect to your AI tools so the device shows working, done, error or waiting-for-confirmation states on its own.</p>
 <h2 id="1-status-at-a-glance"><a class="anchor" href="#1-status-at-a-glance" aria-label="Link to this section">#</a>1. Status at a glance</h2>
-<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>Light</th><th>Meaning</th><th>What to do</th></tr><tr><td><span class="chip chip-all">All LEDs flash</span></td><td>The device is powering on</td><td>Wait for it to enter a connection mode</td></tr><tr><td><span class="chip chip-red chip-blink">Red blinking</span></td><td>Bluetooth mode, waiting for the computer to connect</td><td>Pair over Bluetooth in Windows and in the AgentCore-Light app</td></tr><tr><td><span class="chip chip-yellow chip-blink">Yellow blinking</span></td><td>USB serial mode, waiting for the app to connect</td><td>Plug in the USB cable and select Start USB mode in the app</td></tr><tr><td><span class="chip chip-green chip-breathe">Green breathing</span></td><td>The current connection is up; the device is idle and standing by</td><td>You can start using the app, light control, or your AI tools</td></tr><tr><td><span class="chip chip-off">All LEDs off</span></td><td>The device is powered off</td><td>Press and hold the button for 3 seconds to power on</td></tr></tbody></table></div>
+<div class="table-wrap" data-reveal><table class="table-wide"><tbody><tr><th>Light</th><th>Meaning</th><th>What to do</th></tr><tr><td><span class="chip chip-all">All LEDs flash</span></td><td>The device is powering on</td><td>Wait for it to enter a connection mode</td></tr><tr><td><span class="chip chip-red chip-blink">Red blinking</span></td><td>Bluetooth mode, waiting for the computer to connect</td><td>Pair over Bluetooth in Windows and in the AgentCore-Light app</td></tr><tr><td><span class="chip chip-yellow chip-blink">Yellow blinking</span></td><td>USB serial mode, waiting for the app to connect</td><td>Plug in the USB cable and select Start USB mode in the app</td></tr><tr><td><span class="chip chip-green chip-breathe">Green breathing</span></td><td>The current connection is up; the device is idle and standing by</td><td>You can start using the app, light control, or your AI tools</td></tr><tr><td><span class="chip chip-off">All LEDs off</span></td><td>The device is powered off</td><td>Press and hold the button for 3–6 seconds to power on</td></tr></tbody></table></div>
 <blockquote><p>“Green breathing” means the green light fading slowly up and down. It means the device is connected and standing by — it is not blinking, and it is not a fault.</p></blockquote>
 <blockquote><p>The red, yellow and green lights show working status. The charge and full indicators only light up while USB power is connected; on battery both are off, to save power.</p></blockquote>
 <h2 id="2-getting-started"><a class="anchor" href="#2-getting-started" aria-label="Link to this section">#</a>2. Getting started</h2>
 <h3 id="2-1-before-you-start"><a class="anchor" href="#2-1-before-you-start" aria-label="Link to this section">#</a>2.1 Before you start</h3>
 <ol>
 <li>Charge the device, or make sure it has enough battery.</li>
-<li>Unzip the downloaded <code>AgentCore-Light.zip</code> to get <code>AgentCore-Light.exe</code>.</li>
+<li>Unzip the downloaded <code>AgentCore-Light.zip</code> to get the <code>AgentCore-Light</code> folder (main <code>AgentCore-Light.exe</code> + <code>_internal</code>). Keep the folder intact; do not move the exe out on its own.</li>
 <li>For a USB connection, use a Type-C cable that supports data transfer.</li>
 <li>For a Bluetooth connection, make sure your computer has Bluetooth and that it is switched on.</li>
 </ol>
 <div class="callout callout-important" data-reveal><p><strong>Switch the app to English first.</strong> The app starts up in Chinese. Open <strong>Settings</strong> (top right) → <strong>Language</strong> → <strong>English</strong>. Every button name in this manual is the one you will see after that — for example <strong>Start Bluetooth mode</strong> and <strong>Start USB mode</strong>. Your choice is remembered on this computer.</p></div>
 <div class="callout callout-important" data-reveal><p>The first time you run <code>AgentCore-Light.exe</code>, Windows may show “Windows protected your PC”, or your antivirus may warn you. <strong>This is normal for software without a code-signing certificate — the software is not at fault.</strong> See <strong>2.2</strong> for what to do.</p></div>
+<div class="callout callout-tip" data-reveal><p>After the first successful run, the app creates <strong>AgentCore-Light</strong> shortcuts on the Desktop and in the Start Menu. You can then quit the app and delete the extracted folder; launch it from the shortcut next time.</p></div>
 <h3 id="2-2-what-to-do-when-your-system-says-not-safe"><a class="anchor" href="#2-2-what-to-do-when-your-system-says-not-safe" aria-label="Link to this section">#</a>2.2 What to do when your system says “not safe”</h3>
 <p>AgentCore-Light is made by an independent developer. It has <strong>no paid code-signing certificate</strong> and no publisher verification, so Windows or your antivirus may block it the first time you run it — <strong>that is caused by the missing signature, not by a virus in the software</strong>.</p>
 <p><strong>Why does it get blocked?</strong></p>
@@ -115,13 +117,13 @@
 </ul>
 <h3 id="2-3-powering-on"><a class="anchor" href="#2-3-powering-on" aria-label="Link to this section">#</a>2.3 Powering on</h3>
 <ol>
-<li>Press and hold the button on the device for about <strong>3 seconds</strong>.</li>
+<li>Press and hold the button on the device for <strong>3–6 seconds</strong>.</li>
 <li>Once the time is up, the device immediately plays its power-on light effect.</li>
 <li>It then enters <strong>Bluetooth mode</strong> by default; red blinking means it is waiting for the computer to connect.</li>
 </ol>
 <h3 id="2-4-powering-off"><a class="anchor" href="#2-4-powering-off" aria-label="Link to this section">#</a>2.4 Powering off</h3>
-<p>Press and hold the button for about <strong>3 seconds</strong>. When the time is up, the device switches its status lights off immediately and powers down to a low-power state.</p>
-<blockquote><p>Plugging in USB for charging or for USB communication does <strong>not</strong> power the device on. When you want to use it, you still need to press and hold the button for 3 seconds.</p></blockquote>
+<p>Press and hold the button for <strong>3–6 seconds</strong>. When the time is up, the device switches its status lights off immediately and powers down to a low-power state.</p>
+<blockquote><p>Plugging in USB for charging or for USB communication does <strong>not</strong> power the device on. When you want to use it, you still need to press and hold the button for 3–6 seconds.</p></blockquote>
 <h2 id="3-connecting-over-bluetooth-recommended-for-everyday-wireless-use"><a class="anchor" href="#3-connecting-over-bluetooth-recommended-for-everyday-wireless-use" aria-label="Link to this section">#</a>3. Connecting over Bluetooth (recommended for everyday wireless use)</h2>
 <p>Bluetooth mode suits a device sitting on your desk where you would rather not have cables.</p>
 <h3 id="3-1-pairing-in-windows"><a class="anchor" href="#3-1-pairing-in-windows" aria-label="Link to this section">#</a>3.1 Pairing in Windows</h3>
@@ -233,7 +235,7 @@ USB serial mode (yellow blinking)</code></pre></div>
 <h3 id="8-2-going-to-sleep-after-a-while-idle"><a class="anchor" href="#8-2-going-to-sleep-after-a-while-idle" aria-label="Link to this section">#</a>8.2 Going to sleep after a while idle</h3>
 <p>After <strong>10 minutes</strong> continuously idle (the default), the device turns all status lights off and goes to sleep, saving more power. The connection stays up while it sleeps; when your AI tool has new work the light <strong>comes back on by itself, with no button press needed</strong>.</p>
 <h3 id="8-3-auto-power-off-when-bluetooth-drops"><a class="anchor" href="#8-3-auto-power-off-when-bluetooth-drops" aria-label="Link to this section">#</a>8.3 Auto power-off when Bluetooth drops</h3>
-<p>In Bluetooth mode, if there is no connection for <strong>5 minutes</strong> continuously (the computer shut down, Bluetooth was switched off, or the app quit), the device <strong>powers itself off</strong>; <strong>this happens even while USB charging is plugged in</strong>. When you want to use it again, press and hold the button for about 3 seconds to power on.</p>
+<p>In Bluetooth mode, if there is no connection for <strong>5 minutes</strong> continuously (the computer shut down, Bluetooth was switched off, or the app quit), the device <strong>powers itself off</strong>; <strong>this happens even while USB charging is plugged in</strong>. When you want to use it again, press and hold the button for 3–6 seconds to power on.</p>
 <div class="callout callout-tip" data-reveal><p>Both of those times can be changed: idle sleep defaults to 10 minutes and disconnect power-off to 5 minutes, both in the range 0–3600 seconds, where 0 turns the automatic action off. Developers can change them with the API commands <code>IDLE_SLEEP_SEC:</code> and <code>BT_DISCONNECT_OFF_SEC:</code> (see section 15 of the API manual); everyone else can contact support.</p></div>
 <h3 id="8-4-charging-and-battery-care"><a class="anchor" href="#8-4-charging-and-battery-care" aria-label="Link to this section">#</a>8.4 Charging and battery care</h3>
 <ul>
@@ -246,7 +248,7 @@ USB serial mode (yellow blinking)</code></pre></div>
 <p>It is almost always a false positive. AgentCore-Light has no code-signing certificate and new releases have few downloads, which is exactly what “rather be wrong than sorry” rules pick up. The software runs only on your own machine and sends no data out — see <strong>2.2 What to do when your system says “not safe”</strong> for the details and the steps.</p>
 <h3 id="the-device-does-not-power-on-when-i-hold-the-button"><a class="anchor" href="#the-device-does-not-power-on-when-i-hold-the-button" aria-label="Link to this section">#</a>The device does not power on when I hold the button</h3>
 <ul>
-<li>Check that you are holding the button for a full 3 seconds.</li>
+<li>Check that you are holding the button for 3–6 seconds.</li>
 <li>Charge the device first and try again.</li>
 <li>Plugging in USB does not power it on; you still need to hold the button.</li>
 </ul>
@@ -277,7 +279,7 @@ USB serial mode (yellow blinking)</code></pre></div>
 <h3 id="after-a-while-idle-the-light-goes-out-by-itself"><a class="anchor" href="#after-a-while-idle-the-light-goes-out-by-itself" aria-label="Link to this section">#</a>After a while idle the light goes out by itself</h3>
 <p>Not a fault: after 10 minutes continuously idle the device turns the lights off and sleeps. The connection is not dropped, and the light comes back by itself when your AI tool has new work — no button press needed. See <strong>8.2 Going to sleep after a while idle</strong>.</p>
 <h3 id="the-device-powered-itself-off"><a class="anchor" href="#the-device-powered-itself-off" aria-label="Link to this section">#</a>The device powered itself off</h3>
-<p>In Bluetooth mode, after 5 minutes with no connection (computer shut down, Bluetooth off, or app quit) the device powers itself off — plugging in USB does not prevent it. Press and hold the button for about 3 seconds to power on again. See <strong>8.3 Auto power-off when Bluetooth drops</strong>.</p>
+<p>In Bluetooth mode, after 5 minutes with no connection (computer shut down, Bluetooth off, or app quit) the device powers itself off — plugging in USB does not prevent it. Press and hold the button for 3–6 seconds to power on again. See <strong>8.3 Auto power-off when Bluetooth drops</strong>.</p>
 <h2 id="10-precautions"><a class="anchor" href="#10-precautions" aria-label="Link to this section">#</a>10. Precautions</h2>
 <ul>
 <li>Do not open the device, short its connectors, or use a power supply that does not match.</li>
@@ -294,6 +296,7 @@ USB serial mode (yellow blinking)</code></pre></div>
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>AgentCore-Light · User Manual</span>
+      
       <span class="footer-shop">Official store: <a href="https://shop426753734.taobao.com/?spm=a21xtw.29978516.0.0" target="_blank" rel="noopener">AgentCore-Light on Taobao ↗</a></span>
     </div>
   </footer>
